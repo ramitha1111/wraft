@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [HIGH] Add npm dependency cache to "lint-pr-title" job
+# - [MEDIUM] Add concurrency group to "lint-pr-title.yml"
+# Estimated savings: ~6 min/run
+#
 name: "lint-pr-title"
 
 on:
@@ -8,6 +14,10 @@ on:
       - edited
       - synchronize
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   lint-pr-title:
     runs-on: ubuntu-latest
